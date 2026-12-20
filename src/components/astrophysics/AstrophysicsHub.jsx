@@ -15,13 +15,13 @@ const AstrophysicsHub = ({ onNavigate }) => {
             category: 'tools',
         },
         {
-            id: 'gravity-wells',
-            title: 'Gravity Wells',
+            id: 'orbit-builder',
+            title: 'Orbit Builder',
             icon: 'target',
-            color: '#6B8DD6',
-            description: '3D spacetime curvature visualization',
+            color: '#00d4ff',
+            description: 'Design custom planetary orbits with Kepler\'s laws',
             status: 'available',
-            category: 'visualizations',
+            category: 'simulations',
         },
         {
             id: 'black-hole',
@@ -79,8 +79,8 @@ const AstrophysicsHub = ({ onNavigate }) => {
     const handleFeatureClick = (featureId) => {
         if (featureId === 'cosmic-calculator') {
             onNavigate('cosmic-calculator');
-        } else if (featureId === 'gravity-wells') {
-            onNavigate('gravity-wells');
+        } else if (featureId === 'orbit-builder') {
+            onNavigate('orbit-builder');
         } else if (featureId === 'black-hole') {
             onNavigate('black-hole');
         } else {

@@ -1,0 +1,171 @@
+.cosmic-glow {
+    border: 2px solid #00d4ff;
+    box-shadow:
+        0 0 10px rgba(0, 212, 255, 0.3),
+        0 0 20px rgba(0, 212, 255, 0.2),
+        inset 0 0 10px rgba(0, 212, 255, 0.1);
+    transition: all 300ms ease;
+    border-radius: 12px;
+}
+
+.cosmic-glow:hover {
+    box-shadow:
+        0 0 15px rgba(0, 212, 255, 0.5),
+        0 0 30px rgba(0, 212, 255, 0.3),
+        inset 0 0 15px rgba(0, 212, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.cosmic-pulse {
+    animation: cosmic-pulse 2s ease-in-out infinite;
+}
+
+@keyframes cosmic-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow:
+            0 0 10px rgba(0, 212, 255, 0.3),
+            0 0 20px rgba(0, 212, 255, 0.2);
+    }
+
+    50% {
+        opacity: 0.8;
+        box-shadow:
+            0 0 20px rgba(0, 212, 255, 0.5),
+            0 0 40px rgba(0, 212, 255, 0.3);
+    }
+}
+
+.cosmic-button {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(107, 141, 214, 0.2));
+    border: 2px solid #00d4ff;
+    color: #00d4ff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 300ms ease;
+    min-width: 48px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cosmic-button:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(107, 141, 214, 0.3));
+    box-shadow:
+        0 0 15px rgba(0, 212, 255, 0.5),
+        0 0 30px rgba(0, 212, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.cosmic-button:active {
+    transform: translateY(0);
+}
+
+.cosmic-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg,
+            rgba(0, 212, 255, 0.2),
+            rgba(0, 212, 255, 0.4));
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    outline: none;
+    transition: all 300ms ease;
+}
+
+.cosmic-slider::-webkit-slider-track {
+    background: transparent;
+    border: none;
+}
+
+.cosmic-slider::-moz-range-track {
+    background: transparent;
+    border: none;
+}
+
+.cosmic-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00d4ff, #6B8DD6);
+    cursor: grab;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5),
+        0 0 0 3px rgba(0, 212, 255, 0.2);
+    transition: all 300ms ease;
+}
+
+.cosmic-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00d4ff, #6B8DD6);
+    cursor: grab;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5),
+        0 0 0 3px rgba(0, 212, 255, 0.2);
+    border: none;
+    transition: all 300ms ease;
+}
+
+.cosmic-slider:hover::-webkit-slider-thumb {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8),
+        0 0 0 4px rgba(0, 212, 255, 0.3);
+    transform: scale(1.15);
+}
+
+.cosmic-slider:hover::-moz-range-thumb {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.8),
+        0 0 0 4px rgba(0, 212, 255, 0.3);
+    transform: scale(1.15);
+}
+
+.cosmic-slider::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+}
+
+.cosmic-slider::-moz-range-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+}
+
+.cosmic-card {
+    background: rgba(20, 20, 40, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 300ms ease;
+}
+
+.cosmic-card:hover {
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* Touch-friendly targets for mobile */
+@media (max-width: 768px) {
+    .cosmic-button {
+        min-width: 48px;
+        min-height: 48px;
+        padding: 16px 20px;
+    }
+
+    .cosmic-slider::-webkit-slider-thumb {
+        width: 24px;
+        height: 24px;
+    }
+
+    .cosmic-slider::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+    }
+}

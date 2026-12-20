@@ -1,53 +1,66 @@
-/* Custom slider styling */
+/* Global slider styling - Simple and functional approach */
 input[type='range'].slider {
     -webkit-appearance: none;
     appearance: none;
-    background: transparent;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to right, rgba(107, 141, 214, 0.3), rgba(107, 141, 214, 0.5));
+    border-radius: 5px;
+    border: 1px solid rgba(107, 141, 214, 0.4);
+    outline: none;
     cursor: pointer;
 }
 
-input[type='range'].slider::-webkit-slider-track {
-    background: var(--color-surface);
-    height: 12px;
-    border-radius: 6px;
-}
-
+/* Thumb styling - WebKit */
 input[type='range'].slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    background: var(--color-primary);
-    height: 24px;
-    width: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
-    margin-top: -6px;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.5);
+    background: linear-gradient(135deg, #6B8DD6, #8B7EC8);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(107, 141, 214, 0.6), 0 0 0 2px rgba(107, 141, 214, 0.2);
     transition: all 0.2s ease;
+    margin-top: -6px;
 }
 
 input[type='range'].slider::-webkit-slider-thumb:hover {
-    background: #2563EB;
+    background: linear-gradient(135deg, #5a7bc5, #7a6eb8);
     transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.7);
+    box-shadow: 0 3px 10px rgba(107, 141, 214, 0.8), 0 0 0 3px rgba(107, 141, 214, 0.3);
 }
 
-input[type='range'].slider::-moz-range-track {
-    background: var(--color-surface);
-    height: 12px;
-    border-radius: 6px;
-}
-
+/* Thumb styling - Firefox */
 input[type='range'].slider::-moz-range-thumb {
-    background: var(--color-primary);
-    height: 24px;
-    width: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
+    background: linear-gradient(135deg, #6B8DD6, #8B7EC8);
     border: none;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.5);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(107, 141, 214, 0.6), 0 0 0 2px rgba(107, 141, 214, 0.2);
     transition: all 0.2s ease;
 }
 
 input[type='range'].slider::-moz-range-thumb:hover {
-    background: #2563EB;
+    background: linear-gradient(135deg, #5a7bc5, #7a6eb8);
     transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.7);
+    box-shadow: 0 3px 10px rgba(107, 141, 214, 0.8), 0 0 0 3px rgba(107, 141, 214, 0.3);
+}
+
+/* Track styling - WebKit (for browsers that support it) */
+input[type='range'].slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    background: transparent;
+    border-radius: 5px;
+}
+
+/* Track styling - Firefox */
+input[type='range'].slider::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    background: transparent;
+    border-radius: 5px;
 }

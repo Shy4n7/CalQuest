@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import useAuthStore from '../store/authStore';
 import { Icon } from './icons';
 
+// TODO: Set to false before deployment to hide demo account button
+const SHOW_DEMO_BUTTON = true;
+
 const AuthModal = ({ onClose }) => {
     const [isLogin, setIsLogin] = useState(true);
     const [email, setEmail] = useState('');
@@ -136,14 +139,16 @@ const AuthModal = ({ onClose }) => {
                     </button>
                 </form>
 
-                {/* Demo Login */}
-                <button
-                    onClick={handleDemoLogin}
-                    disabled={isLoading}
-                    className="w-full mt-3 bg-accent/20 hover:bg-accent/30 text-accent font-semibold py-3 rounded-xl transition-all"
-                >
-                    🚀 Try Demo Account
-                </button>
+                {/* Demo Login - Only visible during development */}
+                {SHOW_DEMO_BUTTON && (
+                    <button
+                        onClick={handleDemoLogin}
+                        disabled={isLoading}
+                        className="w-full mt-3 bg-accent/20 hover:bg-accent/30 text-accent font-semibold py-3 rounded-xl transition-all"
+                    >
+                        Try Demo Account
+                    </button>
+                )}
 
                 {/* Toggle */}
                 <div className="text-center mt-6">

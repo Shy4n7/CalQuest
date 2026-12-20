@@ -202,17 +202,6 @@ const GravityWells2D = ({ onNavigate }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
         >
-            {/* Fixed Back Button */}
-            <button
-                onClick={() => onNavigate('astrophysics-hub')}
-                className="fixed top-20 left-4 z-50 bg-surface/90 backdrop-blur-sm p-3 rounded-lg border border-gray-700 hover:bg-surface transition-all hover:scale-110"
-                title="Back to Astrophysics Hub"
-            >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-textPrimary">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-            </button>
-
             {/* Header */}
             <div className="text-center mb-6">
                 <h1 className="text-3xl md:text-4xl font-heading font-bold text-gradient mb-2">

@@ -8,6 +8,7 @@ import AuthModal from './AuthModal';
 const Header = ({ onNavigate }) => {
     const { user, isAuthenticated, logout } = useAuthStore();
     const [showAuthModal, setShowAuthModal] = useState(false);
+    const [showDropdown, setShowDropdown] = useState(false);
 
     return (
         <>
@@ -88,14 +89,64 @@ const Header = ({ onNavigate }) => {
                                     </motion.button>
                                 )}
 
-                                {/* User Menu */}
-                                <motion.button
-                                    onClick={logout}
-                                    className="text-textSecondary hover:text-primary transition-colors text-sm"
-                                    whileHover={{ scale: 1.05 }}
-                                >
-                                    Logout
-                                </motion.button>
+                                {/* User Menu Dropdown */}
+                                <div className="relative">
+                                    <motion.button
+                                        onClick={() => setShowDropdown(!showDropdown)}
+                                        className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+                                        whileHover={{ scale: 1.05 }}
+                                    >
+                                        {user.avatar ? (
+                                            <img
+                                                src={user.avatar}
+                                                alt={user.username}
+                                                className="w-8 h-8 rounded-full object-cover border-2 border-primary"
+                                            />
+                                        ) : (
+                                            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center border-2 border-primary">
+                                                <span className="text-sm font-bold text-white">
+                                                    {user.username?.charAt(0).toUpperCase()}
+                                                </span>
+                                            </div>
+                                        )}
+                                        <span className="hidden md:inline text-textPrimary font-semibold">
+                                            {user.username}
+                                        </span>
+                                        <svg className="w-4 h-4 text-textSecondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </motion.button>
+
+                                    {/* Dropdown Menu */}
+                                    {showDropdown && (
+                                        <div className="absolute right-0 mt-2 w-48 bg-surface border border-textPrimary/20 rounded-lg shadow-xl z-50">
+                                            <div className="py-2">
+                                                <button
+                                                    onClick={() => { onNavigate && onNavigate('profile'); setShowDropdown(false); }}
+                                                    className="w-full text-left px-4 py-2 hover:bg-surfaceLight transition-colors flex items-center gap-2 text-textPrimary"
+                                                >
+                                                    <Icon name="user" size={16} />
+                                                    Profile
+                                                </button>
+                                                <button
+                                                    onClick={() => { onNavigate && onNavigate('settings'); setShowDropdown(false); }}
+                                                    className="w-full text-left px-4 py-2 hover:bg-surfaceLight transition-colors flex items-center gap-2 text-textPrimary"
+                                                >
+                                                    <Icon name="settings" size={16} />
+                                                    Settings
+                                                </button>
+                                                <div className="border-t border-textPrimary/10 my-2"></div>
+                                                <button
+                                                    onClick={() => { logout(); setShowDropdown(false); }}
+                                                    className="w-full text-left px-4 py-2 hover:bg-surfaceLight transition-colors flex items-center gap-2 text-error"
+                                                >
+                                                    <Icon name="logout" size={16} />
+                                                    Logout
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                         ) : (
                             <motion.button

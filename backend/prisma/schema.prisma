@@ -16,6 +16,9 @@ model User {
   username     String   @unique
   passwordHash String
   avatar       String?  // Cloudinary URL
+  bio          String?  @default("") // User bio/description
+  theme        String   @default("dark") // "dark" or "light"
+  notifications Boolean @default(true) // Email notifications enabled
   streak       Int      @default(0)
   xp           Int      @default(0)
   level        Int      @default(1)
@@ -30,6 +33,8 @@ model User {
   lessons      LessonProgress[]
   achievements Achievement[]
   leaderboard  LeaderboardEntry?
+  aiConversations AIConversation[]
+  aiUsage      AIUsage?
 
   @@index([email])
   @@index([username])
@@ -81,4 +86,30 @@ model LeaderboardEntry {
 
   @@index([rank])
   @@index([xp])
+}
+
+model AIConversation {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  String   @default("[]") // JSON string: Array of {role: 'user'|'assistant', content: string, timestamp: string}
+  lessonId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model AIUsage {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionsToday Int      @default(0)
+  totalQuestions Int      @default(0)
+  lastResetAt    DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
 }

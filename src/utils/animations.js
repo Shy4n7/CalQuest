@@ -1,4 +1,4 @@
-// Framer Motion animation variants
+// Framer Motion animation variants - OPTIMIZED FOR SMOOTHNESS
 
 // Tangent line rotation animation
 export const tangentLineVariants = {
@@ -6,7 +6,7 @@ export const tangentLineVariants = {
     visible: {
         opacity: 1,
         rotate: 45,
-        transition: { duration: 0.3, ease: 'easeOut' },
+        transition: { duration: 0.25, ease: 'easeOut' },
     },
 }
 
@@ -17,7 +17,7 @@ export const confettiVariants = {
         opacity: 0,
         y: -100,
         scale: 0,
-        transition: { duration: 1 },
+        transition: { duration: 0.6 },
     },
 }
 
@@ -26,7 +26,7 @@ export const progressBarVariants = {
     initial: { width: '0%' },
     animate: (percent) => ({
         width: `${percent}%`,
-        transition: { duration: 1, ease: 'easeOut' },
+        transition: { duration: 0.6, ease: 'easeOut' },
     }),
 }
 
@@ -35,6 +35,7 @@ export const buttonVariants = {
     hover: {
         scale: 1.05,
         boxShadow: '0 10px 25px rgba(59, 130, 246, 0.3)',
+        transition: { duration: 0.2 },
     },
     tap: { scale: 0.95 },
 }
@@ -45,7 +46,7 @@ export const cardVariants = {
     visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.4, ease: 'easeOut' },
+        transition: { duration: 0.3, ease: 'easeOut' },
     },
 }
 
@@ -54,7 +55,7 @@ export const fadeInVariants = {
     hidden: { opacity: 0 },
     visible: {
         opacity: 1,
-        transition: { duration: 0.3 },
+        transition: { duration: 0.25 },
     },
 }
 
@@ -64,17 +65,17 @@ export const slideInTopVariants = {
     visible: {
         y: 0,
         opacity: 1,
-        transition: { duration: 0.3, ease: 'easeOut' },
+        transition: { duration: 0.25, ease: 'easeOut' },
     },
 }
 
 // Scale up animation
 export const scaleUpVariants = {
-    hidden: { scale: 0.9, opacity: 0 },
+    hidden: { scale: 0.95, opacity: 0 },
     visible: {
         scale: 1,
         opacity: 1,
-        transition: { duration: 0.4, type: 'spring', stiffness: 100 },
+        transition: { duration: 0.3, ease: 'easeOut' },
     },
 }
 
@@ -84,7 +85,8 @@ export const staggerContainerVariants = {
     visible: {
         opacity: 1,
         transition: {
-            staggerChildren: 0.1,
+            staggerChildren: 0.08,
+            delayChildren: 0.1,
         },
     },
 }
@@ -93,8 +95,8 @@ export const staggerContainerVariants = {
 export const xpCounterVariants = {
     initial: { scale: 1 },
     increment: {
-        scale: [1, 1.2, 1],
-        transition: { duration: 0.3 },
+        scale: [1, 1.15, 1],
+        transition: { duration: 0.25 },
     },
 }
 
@@ -107,8 +109,8 @@ export const badgeUnlockVariants = {
         opacity: 1,
         transition: {
             type: 'spring',
-            stiffness: 200,
-            damping: 15,
+            stiffness: 180,
+            damping: 18,
         },
     },
 }

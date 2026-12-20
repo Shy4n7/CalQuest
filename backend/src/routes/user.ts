@@ -235,4 +235,70 @@ router.get('/achievements', authenticate, async (req: any, res) => {
     }
 });
 
+// PUT /api/user/profile - Update user profile
+router.put('/profile', authenticate, async (req: any, res) => {
+    try {
+        const userId = req.userId;
+        const { username, bio, theme, notifications } = req.body;
+
+        // Get current user
+        const currentUser = await prisma.user.findUnique({
+            where: { id: userId },
+        });
+
+        if (!currentUser) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        // Check if username is taken (if changing username)
+        if (username && username !== currentUser.username) {
+            const existingUser = await prisma.user.findUnique({
+                where: { username },
+            });
+
+            if (existingUser) {
+                return res.status(400).json({ error: 'Username already taken' });
+            }
+        }
+
+        // Update user profile
+        const updatedUser = await prisma.user.update({
+            where: { id: userId },
+            data: {
+                ...(username && { username }),
+                ...(bio !== undefined && { bio }),
+                ...(theme && { theme }),
+                ...(notifications !== undefined && { notifications }),
+            },
+            select: {
+                id: true,
+                email: true,
+                username: true,
+                avatar: true,
+                bio: true,
+                theme: true,
+                notifications: true,
+                streak: true,
+                xp: true,
+                level: true,
+                createdAt: true,
+            },
+        });
+
+        // Clear cache
+        await cacheDel(`user:profile:${currentUser.username}`);
+        if (username && username !== currentUser.username) {
+            await cacheDel(`user:profile:${username}`);
+        }
+
+        res.json({
+            message: 'Profile updated successfully',
+            user: updatedUser,
+        });
+    } catch (error) {
+        console.error('Update profile error:', error);
+        res.status(500).json({ error: 'Failed to update profile' });
+    }
+});
+
 export default router;

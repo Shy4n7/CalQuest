@@ -14,8 +14,8 @@ const LessonSelector = ({ onNavigate, onStartLesson }) => {
             lessons: 3,
             quizzes: 4,
             time: '45 mins',
-            status: 'completed',
-            progress: 100,
+            status: 'available',
+            progress: 0,
         },
         {
             id: 'derivatives',
@@ -27,8 +27,8 @@ const LessonSelector = ({ onNavigate, onStartLesson }) => {
             lessons: 5,
             quizzes: 6,
             time: '90 mins',
-            status: 'in-progress',
-            progress: 45,
+            status: 'available',
+            progress: 0,
         },
         {
             id: 'integrals',
@@ -40,8 +40,8 @@ const LessonSelector = ({ onNavigate, onStartLesson }) => {
             lessons: 5,
             quizzes: 5,
             time: '80 mins',
-            status: 'locked',
-            unlockLevel: 12,
+            status: 'available',
+            progress: 0,
         },
         {
             id: 'astrophysics',
@@ -59,59 +59,25 @@ const LessonSelector = ({ onNavigate, onStartLesson }) => {
     ]
 
     const getStatusBadge = (module) => {
-        if (module.status === 'completed') {
-            return (
-                <span className="flex items-center space-x-1 text-success">
-                    <Icon name="check" size={16} color="#7EC8A3" />
-                    <span className="font-semibold">100%</span>
-                </span>
-            )
-        } else if (module.status === 'in-progress') {
-            return (
-                <span className="flex items-center space-x-2 text-primary">
-                    <span className="font-semibold">IN PROGRESS</span>
-                </span>
-            )
-        } else {
-            return (
-                <span className="flex items-center space-x-1 text-textSecondary">
-                    <Icon name="lock" size={16} color="#A8A4B8" />
-                    <span className="font-semibold">LOCKED</span>
-                </span>
-            )
-        }
+        return (
+            <span className="flex items-center space-x-1 text-accent">
+                <Icon name="star" size={16} color="#E8A87C" />
+                <span className="font-semibold">AVAILABLE</span>
+            </span>
+        )
     }
 
     const getActionButton = (module) => {
-        if (module.status === 'completed') {
-            return (
-                <motion.button
-                    className="w-full bg-success/20 text-success border border-success rounded-lg py-3 font-semibold"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => onStartLesson(module.id)}
-                >
-                    REVIEW
-                </motion.button>
-            )
-        } else if (module.status === 'in-progress') {
-            return (
-                <motion.button
-                    className="w-full bg-gradient-to-r from-primary to-secondary text-white rounded-lg py-3 font-semibold shadow-lg"
-                    whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(107, 141, 214, 0.4)' }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => onStartLesson(module.id)}
-                >
-                    CONTINUE
-                </motion.button>
-            )
-        } else {
-            return (
-                <div className="w-full glass-effect text-textSecondary rounded-lg py-3 font-semibold text-center border border-textPrimary/20">
-                    Unlock at Level {module.unlockLevel}
-                </div>
-            )
-        }
+        return (
+            <motion.button
+                className="w-full bg-gradient-to-r from-accent to-primary text-white rounded-lg py-3 font-semibold shadow-lg"
+                whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(232, 168, 124, 0.4)' }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onStartLesson(module.id)}
+            >
+                START
+            </motion.button>
+        )
     }
 
     return (
@@ -131,10 +97,7 @@ const LessonSelector = ({ onNavigate, onStartLesson }) => {
                     <span>Back</span>
                 </button>
                 <h1 className="text-3xl font-heading font-bold">Lessons</h1>
-                <div className="flex items-center space-x-2">
-                    <span className="text-textSecondary">Progress:</span>
-                    <span className="text-primary font-bold">45%</span>
-                </div>
+                <div className="w-16"></div> {/* Spacer for alignment */}
             </motion.div>
 
             {/* Module Cards */}
@@ -160,7 +123,7 @@ const LessonSelector = ({ onNavigate, onStartLesson }) => {
                                     ? 'border-success/30'
                                     : 'border-textPrimary/10'
                                 }`}
-                            whileHover={module.status !== 'locked' ? { y: -4 } : {}}
+                            whileHover={{ y: -4 }}
                         >
                             <div className="space-y-4">
                                 {/* Header */}

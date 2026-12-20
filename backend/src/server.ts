@@ -15,6 +15,8 @@ import userRoutes from './routes/user';
 import lessonRoutes from './routes/lessons';
 import leaderboardRoutes from './routes/leaderboard';
 import gamificationRoutes from './routes/gamification';
+import uploadRoutes from './routes/upload';
+import aiRoutes from './routes/ai';
 
 // Import services
 import { initializeSocket } from './services/socket';
@@ -56,6 +58,8 @@ app.use('/api/user', userRoutes);
 app.use('/api/lessons', lessonRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/gamification', gamificationRoutes);
+app.use('/api/upload', uploadRoutes);
+app.use('/api/ai', aiRoutes);
 
 // 404 handler
 app.use((req, res) => {

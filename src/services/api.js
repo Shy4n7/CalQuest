@@ -59,6 +59,46 @@ export const userAPI = {
         const response = await api.get('/user/achievements');
         return response.data;
     },
+
+    updateProfile: async (profileData) => {
+        const response = await api.put('/user/profile', profileData);
+        return response.data;
+    },
+
+    uploadAvatar: async (imageData) => {
+        const response = await api.post('/upload/avatar', { image: imageData });
+        return response.data;
+    },
+
+    deleteAvatar: async () => {
+        const response = await api.delete('/upload/avatar');
+        return response.data;
+    },
+};
+
+// AI Tutor API
+export const aiAPI = {
+    askQuestion: async (question, context = {}) => {
+        const response = await api.post('/ai/ask', { question, ...context });
+        return response.data;
+    },
+
+    getHistory: async (lessonId = null) => {
+        const params = lessonId ? { lessonId } : {};
+        const response = await api.get('/ai/history', { params });
+        return response.data;
+    },
+
+    clearHistory: async (lessonId = null) => {
+        const params = lessonId ? { lessonId } : {};
+        const response = await api.delete('/ai/history', { params });
+        return response.data;
+    },
+
+    getUsage: async () => {
+        const response = await api.get('/ai/usage');
+        return response.data;
+    },
 };
 
 // Lessons API
