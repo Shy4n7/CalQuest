@@ -4,3 +4,7 @@ dist/
 *.log
 coverage/
 .DS_Store
+
+# Local SQLite database
+*.db
+*.db-journal

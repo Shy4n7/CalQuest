@@ -178,7 +178,8 @@ router.put('/update-progress', authenticate, async (req: any, res) => {
         });
 
         if (user) {
-            const progress = user.progress as any;
+            // Stored as a JSON string, because SQLite has no JSON type here
+            const progress = JSON.parse(user.progress);
             const module = lessonId.split('_')[0]; // e.g., "limits_1" -> "limits"
 
             // Calculate module completion percentage
@@ -199,7 +200,7 @@ router.put('/update-progress', authenticate, async (req: any, res) => {
 
             await prisma.user.update({
                 where: { id: userId },
-                data: { progress },
+                data: { progress: JSON.stringify(progress) },
             });
 
             // Clear cache

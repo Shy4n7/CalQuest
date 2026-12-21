@@ -6,7 +6,7 @@ Production-ready backend API for CalQuest - A gamified calculus learning platfor
 
 ### Prerequisites
 - Node.js 20+
-- PostgreSQL 16
+- No database server needed (uses SQLite)
 - Redis (optional for caching)
 
 ### Installation
@@ -105,7 +105,7 @@ See `.env.example` for required environment variables.
 - Node.js + Express
 - TypeScript
 - Prisma ORM
-- PostgreSQL
+- SQLite
 - Redis
 - Socket.io
 - JWT
