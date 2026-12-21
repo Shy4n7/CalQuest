@@ -1,164 +1,88 @@
-# CalQuest - Interactive Calculus Learning App
+# CalQuest
 
-**Master calculus through interactive visualizations and gamified learning!**
+**A web app that teaches limits, derivatives and integrals with interactive graphs and short quizzes, then applies them to astrophysics.**
 
-CalQuest is a Duolingo-style educational app that teaches essential calculus concepts (derivatives, integrals, limits) through mind-blowing interactive visualizations and gamification.
+[Live demo](https://calquest.vercel.app) (lessons, graphs and quizzes work; login needs the backend running locally)
+
+![Slope visualizer with a movable tangent line](docs/slope-visualizer.png)
 
 ## Features
 
-- **Gamified Learning** - Streaks, XP, levels, and achievement badges
-- **Interactive Visualizations** - Beautiful Plotly.js graphs showing calculus concepts
-- **Modern Dark UI** - Stunning dark mode interface with smooth animations
-- **Progressive Learning** - From basic limits to astrophysics applications
-- **Responsive Design** - Works perfectly on mobile, tablet, and desktop
-- **Accessible** - WCAG 2.1 AA compliant
+- **Interactive graphs** for slopes, areas under a curve, limits, orbits and escape velocity
+- **Lessons in three steps**: a short explanation, a graph to explore, then a quiz with hints
+- **Astrophysics tools**: redshift, parallax, Kepler and Hubble calculators, plus gravity well and black hole views
+- **Backend API** with accounts, 30 graded lessons, XP, streaks, achievements and a leaderboard
 
-## Tech Stack
-
-- **React 18** - Modern React with hooks
-- **Vite** - Lightning-fast build tool
-- **TailwindCSS** - Utility-first CSS with custom dark theme
-- **Framer Motion** - Smooth, professional animations
-- **Plotly.js** - Interactive 2D/3D graphs
-- **Zustand** - Lightweight state management
-- **Firebase** - Backend and authentication (optional)
-
-## Installation
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## Project Structure
-
-```
-calquest/
-├── src/
-│   ├── components/          # React components
-│   │   ├── Header.jsx
-│   │   ├── Dashboard.jsx
-│   │   ├── LessonSelector.jsx
-│   │   └── visualizers/     # Interactive visualizations
-│   ├── store/               # Zustand state management
-│   │   └── userStore.js
-│   ├── utils/               # Utility functions
-│   │   ├── calculus.js      # Math functions
-│   │   └── animations.js    # Framer Motion variants
-│   ├── App.jsx              # Main app component
-│   ├── main.jsx             # Entry point
-│   └── index.css            # Global styles
-├── public/                  # Static assets
-├── index.html
-├── package.json
-├── vite.config.js
-└── tailwind.config.js
-```
-
-## Color Scheme
-
-- **Primary**: `#3B82F6` (Bright Blue)
-- **Secondary**: `#10B981` (Emerald Green)
-- **Accent**: `#F59E0B` (Amber)
-- **Background**: `#0F172A` (Dark Navy)
-- **Success**: `#22C55E` (Green)
-- **Error**: `#EF4444` (Red)
-
-## Learning Modules
-
-1. **Limits** - Understanding approach & convergence
-2. **Derivatives** - Slopes, velocity, acceleration
-3. **Integrals** - Area, volume, accumulation
-4. **Astrophysics Applications** - Real-world physics problems
-
-## Gamification Elements
-
-- **Streaks** - Daily learning streaks
-- **XP System** - Earn points for completing lessons
-- **Levels** - Progress from Level 1 to 30
-- **Achievements** - Unlock badges for milestones
-
-## Next Steps
-
-- [ ] Add interactive visualizers (SlopeVisualizer, IntegralVisualizer, LimitVisualizer)
-- [ ] Create quiz system with multiple question types
-- [ ] Add concept introduction screens
-- [ ] Implement Firebase authentication
-- [ ] Add sound effects and celebrations
-- [ ] Create astrophysics applications module
-
-## Documentation
-
-See the specification documents in the root directory:
-- `Calculus-App-Prompt.md` - Complete project vision
-- `Calculus-App-Design-UI.md` - UI/UX specifications
-- `Calculus-App-Implementation.md` - Implementation guide
-
-## System Architecture
-
-### How the App Fits Together
+## How it works
 
 ```mermaid
-graph LR
-    subgraph "You, the Learner"
-        A[Choose a Topic]
-        B[Answer Questions]
-        C[Earn Rewards]
-    end
-
-    subgraph "App Brain"
-        D[Pick the Right Lesson]
-        E[Check Your Answer]
-        F[Update Your Progress]
-    end
-
-    subgraph "Visual Helpers"
-        G[Draw Interactive Graph]
-        H[Animate the Math]
-    end
-
-    A -- lesson request --> D
-    D -- lesson content --> B
-    D -- graph needed --> G
-    G -- live graph --> B
-    G -- motion data --> H
-    H -- animated graph --> B
-    B -- your answer --> E
-    E -- result --> F
-    F -- new XP and level --> C
+flowchart LR
+    A[React app] --> B[Lesson, graph and quiz]
+    A -->|Login and leaderboard| C[Express API]
+    C --> D[(SQLite via Prisma)]
+    C -.->|Optional cache| E[(Redis)]
 ```
 
-### How It Works
+The maths functions, such as numerical derivatives, integration and limits, are in `src/utils/calculus.js`.
 
-| Step | What Happens |
-|------|--------------|
-| 1 | You open the app and pick a topic — like Derivatives or Integrals |
-| 2 | The app selects a lesson that matches your current level so it is never too easy or too hard |
-| 3 | An interactive graph appears and animates the math concept in real time as you adjust sliders |
-| 4 | You answer a question or complete a challenge based on what the graph is showing |
-| 5 | The app instantly checks your answer and explains what was right or wrong |
-| 6 | You earn XP points and your streak grows, just like in a language learning app |
-| 7 | Over time the app unlocks harder topics and real-world problems from physics and astrophysics |
+## Tech stack
 
----
+**Frontend:** React 18, Vite, Tailwind CSS, Plotly.js, Three.js, Framer Motion, Zustand
 
-## Contributing
+**Backend:** Node.js, Express, TypeScript, Prisma, SQLite, Socket.IO, Zod
 
-This is a personal learning project. Feel free to fork and customize!
+## How to run
+
+You need Node.js 20 or newer.
+
+```bash
+git clone https://github.com/Shy4n7/CalQuest.git
+cd CalQuest
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. This is enough for the lessons, graphs and quizzes.
+
+### Backend (for accounts and the leaderboard)
+
+In a second terminal:
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+npx prisma generate
+npx prisma migrate deploy
+npm run prisma:seed
+npm run dev
+```
+
+Sign in with a demo account: `einstein@calquest.com` / `password123`. Change the two JWT secrets in `.env` before any real use.
+
+Without Redis, the API still works but prints connection errors.
+
+### Run the tests
+
+```bash
+node src/utils/calculus.test.js
+```
+
+## Limitations
+
+- **The dashboard's name, level and progress are sample values**, not real user data.
+- **Quiz results are not saved to your account.** The app and the API use different lesson IDs.
+- The API address is fixed to `localhost`, so login does not work on the live demo.
+- "Power Rule" and some astrophysics features are marked as locked or coming soon.
+- Only the maths functions have automated tests.
+
+## What I learned
+
+- Moving a point and watching the tangent line change explains a derivative better than a formula alone.
+- How to approximate derivatives, integrals and limits numerically, and handle invalid input.
+- The frontend and backend need an agreed set of IDs and data shapes from the start.
+- Type checks find real bugs, such as treating a JSON string as an object.
 
 ## License
 
-MIT License - Feel free to use this for your own learning!
-
----
-
-**Built for B.Sc. AI/ML students learning calculus for astrophysics**
+[MIT](LICENSE)

@@ -54,5 +54,5 @@ export interface AchievementData {
     name: string;
     icon: string;
     description: string;
-    requirement: (user: any) => boolean;
+    requirement: (userId: string) => Promise<boolean>;
 }

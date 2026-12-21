@@ -182,7 +182,8 @@ router.post('/:id/submit', authenticate, async (req: any, res) => {
 
         // Update module progress
         const module = id.split('_')[0];
-        const progress = user?.progress as any;
+        // Stored as a JSON string, because SQLite has no JSON type here
+        const progress = JSON.parse(user?.progress || '{}');
         const completedLessons = await prisma.lessonProgress.count({
             where: {
                 userId,
@@ -195,7 +196,7 @@ router.post('/:id/submit', authenticate, async (req: any, res) => {
 
         await prisma.user.update({
             where: { id: userId },
-            data: { progress },
+            data: { progress: JSON.stringify(progress) },
         });
 
         // Check for achievements
